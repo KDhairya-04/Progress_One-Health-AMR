@@ -96,24 +96,3 @@ axis(2, lwd = 2, cex.axis = 1.25, las = 2)
 title(xlab = "Time (days)", cex.lab = 1.45)
 title(ylab = "Cumulative incidence", cex.lab = 1.45, line = 3.3)
 
-
-## HCUs needed for ~1,000 new colonisation events
-ev_per_hh <- rowSums(events) / N_households                    # per simulation
-cat("Events per household:", round(median(ev_per_hh), 2), "[IQR",
-    round(quantile(ev_per_hh, .25), 2), ",", round(quantile(ev_per_hh, .75), 2), "]\n")
-cat("HCUs for a median of 1,000:", ceiling(1000 / median(ev_per_hh)), "\n")
-
-## events per household within each simulation
-hh_events <- lapply(lsim, function(s) {
-  tm <- s$tm
-  new <- tm[, -1] == 1 & tm[, -ncol(tm)] == 0                  # 0 -> 1 changes = new colonisations
-  as.vector(tapply(rowSums(new), s$population$household_id, sum))
-})
-set.seed(1)
-for (N in c(260, 300, 340, 350, 380)) {
-  p <- mean(sapply(hh_events, function(x) sum(sample(x, N, replace = TRUE)) >= 1000))
-  cat("N =", N, "HCUs: P(at least 1,000 events) =", round(p, 2), "\n")
-}
-
-## by baseline prevalence
-print(round(1000 / tapply(ev_per_hh, band, median)))
