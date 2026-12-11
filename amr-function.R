@@ -1,11 +1,10 @@
+## Household AMR survey simulation
+## Function wrapper
+## Based on code by Thomas Crellen - Nov 2026
+## Dhairya Kansal | Saw Swee Hock School of Public Health
+## dhairya.kansal@u.nus.edu
+## Started Decemer 2026
 
-## -----------------------------------------------------------------------------
-## Part 1. Find (a, b) pairs that keep prevalence at the baseline level
-## For one household of size n, the number colonised K moves day to day:
-## each uncolonised member is colonised with prob 1 - exp(-(a + b*K)),
-## each carrier clears with prob 1/duration_mu. The long-run share of time
-## at each K gives the prevalence that (a, b) can sustain.
-## -----------------------------------------------------------------------------
 steady_prev <- function(a, b, duration_mu = 60,
                         size_values = 2:6, size_probs = c(.269, .243, .239, .142, .107)) {
   mean_K <- sapply(size_values, function(n) {
