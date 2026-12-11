@@ -1,6 +1,6 @@
 ## Household AMR survey simulation
 ## Function wrapper
-## Based on code by Thomas Crellen - Nov 2026
+## Based on amr-function.R by Thomas Crellen (November 2026)
 ## Dhairya Kansal | Saw Swee Hock School of Public Health
 ## dhairya.kansal@u.nus.edu
 ## Started Decemer 2026
