@@ -44,7 +44,7 @@ pick_ab <- function(tab, target, tol = 0.01) {
 amr_sim <- function(  # Parameters for simulation
   N_households = 100,                             # Number of households
   size_values  = 2:6,                             # Possible household sizes
-  size_probs   = c(.214, .230, .262, .167, .127), # Share of households of each size
+  size_probs   = c(.269, .243, .239, .142, .107), # Share of households of each size
   prev_initial = 0.2,  # Prevalence at baseline
   rho          = 0.2,  # How alike people in the same household are (0 = independent)
   a            = 0.0015, # Community rate (one value per simulation; from pick_ab())
