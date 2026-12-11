@@ -3,7 +3,7 @@
 ## Based on amr-function.R by Thomas Crellen (November 2026)
 ## Dhairya Kansal | Saw Swee Hock School of Public Health
 ## dhairya.kansal@u.nus.edu
-## Started Decemer 2026
+## Started December 2026
 
 steady_prev <- function(a, b, duration_mu = 60,
                         size_values = 2:6, size_probs = c(.269, .243, .239, .142, .107)) {
