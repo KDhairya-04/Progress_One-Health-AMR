@@ -1,27 +1,3 @@
-## Household AMR survey simulation (simple version, v4)
-## Function wrapper
-## Same structure as Thomas Crellen's amr_sim() (November 2026).
-##
-## Changes from Thomas's version:
-##   1. Household sizes drawn from the Singapore size distribution (2-6 people)
-##      instead of Poisson(house_size).
-##   2. Baseline colonisation: prevalence exactly prev_initial, with a household
-##      effect set by rho (beta-binomial; rho = 0 means no household effect).
-##   3. a_hh indexing fixed: each person uses their own value.
-##   4. The household table is returned ($population).
-## Changes in v2:
-##   5. One (a, b) pair per simulation, chosen from pairs that keep prevalence
-##      at the baseline level, so prevalence no longer falls
-##      from 20% to ~11% during the study.
-##   6. The household effect on a has mean 1, so it adds variation between
-##      households without raising the average a.
-## Changes in v3:
-##   7. Baseline prevalence is uncertain: each simulation draws its own value
-##      (e.g. uniform 10-30%) and uses an (a, b) pair that sustains it.
-##      ab_table() computes the prevalence every (a, b) draw sustains, once;
-##      pick_ab() then picks a pair matching each simulation's prevalence.
-## Changes in v4 (run script only):
-##   8. rho is also uncertain: each simulation draws its own value (0.1-0.3).
 
 ## -----------------------------------------------------------------------------
 ## Part 1. Find (a, b) pairs that keep prevalence at the baseline level
