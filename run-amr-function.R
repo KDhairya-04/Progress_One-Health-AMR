@@ -1,6 +1,9 @@
 ## Household AMR survey simulation
 ## Run function
 ## Based on run-amr-func.R by Thomas Crellen (November 2026)
+## Dhairya Kansal | Saw Swee Hock School of Public Health
+## dhairya.kansa;@u.nus.edu
+## Started December 2026
 
 source("amr-function-simple (3).R")
 set.seed(1234)
