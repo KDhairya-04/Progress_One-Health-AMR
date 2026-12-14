@@ -75,7 +75,7 @@ result <- amr_sim(
 `run-amr-function.R` does the following:
 
 1. Calls `ab_table()` once.
-2. For each of 100 simulations, draws a baseline prevalence (10-30%) and a `rho` (0.1-0.3),
+2. For each of 100 simulations, draws a baseline prevalence 20% and a `rho` (0.1-0.3), [sensitivity analysis - baseline prevalence (10-30%)]
    picks a matching (`a`, `b`) pair with `pick_ab()`, and runs `amr_sim()`.
 3. Collects colonised people, prevalence and new colonisation events per day.
 4. Prints a summary and plots prevalence and cumulative new colonisations over time.
