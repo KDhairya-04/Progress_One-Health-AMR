@@ -15,7 +15,9 @@ so that residents of the same household have correlated parameter values.
 
 - `amr-function.R` defines `amr_sim()`, the simulation function.
 - `run-amr-function.R` runs `amr_sim()` across multiple simulations,
- parses the output, and produces plots.
+ parses the output, and produces plots (main analysis, baseline prevalence 20%).
+- `run-amr-function-sensitivity.R` runs the same simulations with baseline prevalence
+ drawn between 10% and 30% (sensitivity analysis).
 
 ---
 
@@ -29,13 +31,14 @@ so that residents of the same household have correlated parameter values.
 
 ## Running the simulation
 
-Put both files in the same folder, set it as the working directory, and run:
+Put all files in the same folder, set it as the working directory, and run:
 
 ```r
-source("run-amr-function.R")
+source("run-amr-function.R")               # main analysis: prevalence 20%
+source("run-amr-function-sensitivity.R")   # sensitivity analysis: prevalence 10-30%
 ```
 
-This runs 100 simulations of 100 households for 350 days, prints a summary and draws the plots.
+Each script runs 100 simulations of 100 households for 350 days, prints a summary and draws the plots.
 
 To run a single simulation from R:
 
@@ -72,13 +75,16 @@ result <- amr_sim(
 | `pick_ab(tab, target)` | Picks one pair from that table whose long-run prevalence is within 0.01 of `target`. |
 | `amr_sim()` | Runs one simulation: creates the households, colonises people on day 1, then simulates colonisation and clearance day by day. |
 
-`run-amr-function.R` does the following:
+Both run scripts do the following:
 
-1. Calls `ab_table()` once.
-2. For each of 100 simulations, draws a baseline prevalence 20% and a `rho` (0.1-0.3), [sensitivity analysis - baseline prevalence (10-30%)]
-   picks a matching (`a`, `b`) pair with `pick_ab()`, and runs `amr_sim()`.
-3. Collects colonised people, prevalence and new colonisation events per day.
-4. Prints a summary and plots prevalence and cumulative new colonisations over time.
+1. Call `ab_table()` once.
+2. For each of 100 simulations, set the baseline prevalence and draw a `rho` (0.1-0.3),
+   pick a matching (`a`, `b`) pair with `pick_ab()`, and run `amr_sim()`.
+   - `run-amr-function.R`: baseline prevalence fixed at 20% (the protocol value).
+   - `run-amr-function-sensitivity.R`: baseline prevalence drawn uniformly between 10% and 30%
+     for each simulation, since community prevalence is uncertain.
+3. Collect colonised people, prevalence and new colonisation events per day.
+4. Print a summary and plot prevalence and cumulative new colonisations over time.
 
 ---
 
@@ -89,8 +95,8 @@ result <- amr_sim(
 | `N_households` | 100     | Number of households simulated. |
 | `HH_SIZES`     | 2:6     | Household sizes (6 = "6 or more"). Set at the top of the function file. |
 | `HH_PROBS`     | 0.269, 0.243, 0.239, 0.142, 0.107 | Share of households of each size, Singapore Census 2020. One-person households are excluded because the study enrols households with 2 or more members. |
-| `prev_initial` | 0.2     | Population-average prevalence of ESBL colonisation at baseline. |
-| `rho`          | 0.2     | How alike people in the same household are at baseline (0 to 1). 0 gives independent individual draws; higher values cluster carriage more strongly within households. |
+| `prev_initial` | 0.2     | Population-average prevalence of ESBL colonisation at baseline. 20% in the main analysis; 10-30% in the sensitivity analysis. |
+| `rho`          | 0.2     | How alike people in the same household are at baseline (0 to 1). 0 gives independent individual draws; higher values cluster carriage more strongly within households. Drawn between 0.1 and 0.3 in both run scripts. |
 | `a`            | 0.0015  | Community rate of colonisation per day. One value per simulation, from `pick_ab()`. |
 | `b`            | 0.005   | Extra rate per day for each colonised household member. One value per simulation, from `pick_ab()`. |
 | `sigma_a_hh`   | 0.5     | SD of the household random effect on `a` (log scale). Controls how much households differ in their community rate. |
@@ -115,6 +121,7 @@ several carriers and many with none, while the overall prevalence stays at `prev
 colonised`) and carriers clear (on average after `duration_mu` days). Prevalence settles where
 these two balance. `steady_prev()` finds that level for a given `a` and `b`, and `pick_ab()`
 chooses a pair whose level matches `prev_initial`, so prevalence stays stable during the study.
+`a` and `b` still vary between simulations, because each simulation picks its own pair.
 
 **Carriage duration.** Durations are drawn from a negative binomial with mean
 `duration_mu` and dispersion `duration_k`. Baseline carriers additionally have
@@ -142,12 +149,14 @@ at the end of the study period.
   `colonised` (status on day 1). Row order matches `tm` and `foi`.
 - `params` — the `a` and `b` values used.
 
-`run-amr-function.R` prints:
+Both run scripts print:
 
 - households with 2 or more colonised on day 1 (median [IQR]);
 - new colonisation events per 100 households over 350 days (median [IQR]);
-- new colonisation events per household per week (median [IQR]);
-- the same numbers split by baseline prevalence (10-15%, 15-20%, 20-25%, 25-30%).
+- new colonisation events per household per week (median [IQR]).
+
+`run-amr-function-sensitivity.R` also prints the same numbers split by baseline
+prevalence (10-15%, 15-20%, 20-25%, 25-30%).
 
 ---
 
