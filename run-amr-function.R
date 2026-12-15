@@ -2,7 +2,7 @@
 ## Run function: main analysis, baseline prevalence fixed at 20%
 ## Based on run-amr-func.R by Thomas Crellen (November 2026)
 
-source("amr-function-simple (3).R")
+source("amr-function.R")
 set.seed(1234)
 
 ## Settings
