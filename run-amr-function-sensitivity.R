@@ -5,7 +5,7 @@
 ## dhairya.kansa;@u.nus.edu
 ## Started December 2026
 
-source("amr-function-simple (3).R")
+source("amr-function.R")
 set.seed(1234)
 
 ## Settings
